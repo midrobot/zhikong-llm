@@ -1,9 +1,5 @@
 # zhikong-llm
 
-End-to-end domain LLM fine-tuning, evaluation \& deployment framework. PLC case study included.
-
-# zhikong-llm
-
 工业自动化领域 LLM 项目，包含 PLC 案例研究。
 
 ## 目录结构
@@ -13,10 +9,9 @@ zhikong-llm/
 ├── data_cleaning/
 │   ├── short_qa/          短文本 QA 数据清洗与判断
 │   └── long_logic/        长文本逻辑拓展数据清洗
-├── deployment/
-│   └── vllm/              vLLM 推理环境验证与并发测试
 ├── dify/                  Dify 工作流 DSL
 ├── docs/                  技术报告
+├── images/                测试截图
 ├── samples/               数据格式示例
 ├── .gitignore
 ├── LICENSE
@@ -31,15 +26,13 @@ zhikong-llm/
 
 ## 推理部署测试
 
-`deployment/vllm/` 下为 vLLM 推理环境的验证与并发测试记录。
-
 | 测试 | 模型 | 平台 | 目的 |
 |---|---|---|---|
 | 环境验证 | Qwen2.5-1.5B-Instruct（官方基线） | RTX 3080 Ti | 验证 vLLM 部署链路可用 |
 | 并发测试 | zhikong-llm 7B v1 | RTX 4080 SUPER 32 GB | 10 / 25 / 50 并发压测 |
 
-测试说明见 [deployment/vllm/README.md](deployment/vllm/README.md)，
-图表与报告的对应关系见 [图表索引](deployment/vllm/images/vllm-zhikong7B-v1/README.md)。
+测试截图与报告图号的对应关系见 [图表索引](images/vllm-zhikong7B-v1/README.md)，
+完整数据与分析见 [测试报告](docs/vllm_concurrency_test_4080S32G.pdf)。
 
 ## 数据说明
 
