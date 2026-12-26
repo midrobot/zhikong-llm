@@ -206,3 +206,27 @@ logs/
 .env
 .env.*
 *.key
+
+# ===== 补充拦截：其他数据格式 =====
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.arrow
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.db
+*.sqlite
+raw/
+processed/
+
+# ===== 本地路径配置（不上传） =====
+paths.py
+
+# ===== 放行：展示用样本 =====
+!samples/**/*.jsonl
+!samples/**/*.json
+!samples/**/*.csv
+!samples/**/*.md
