@@ -230,3 +230,5 @@ paths.py
 !samples/**/*.json
 !samples/**/*.csv
 !samples/**/*.md
+# 数据融合中间产物
+final_train_data.jsonl
