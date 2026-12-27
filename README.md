@@ -11,13 +11,12 @@ zhikong-llm/
 ├── dify/                   Dify 工作流 DSL
 ├── docs/                   技术报告与复盘文档
 ├── images/                 测试与训练截图
-├── samples/                数据格式示例
+├── samples/                数据格式示例（每类 5 条）
 ├── .gitignore
 ├── LICENSE
 └── README.md
-
-```## 文档
-
+```
+##文档
 | 文档 | 说明 |
 |---|---|
 | [vllm_concurrency_test_4080S32G.pdf](docs/vllm_concurrency_test_4080S32G.pdf) | 7B v1 模型 vLLM 并发测试报告（RTX 4080 SUPER 32 GB） |
