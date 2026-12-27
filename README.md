@@ -10,8 +10,15 @@ zhikong-llm/
 │   ├── short_qa/          短文本 QA 数据清洗与判断
 │   └── long_logic/        长文本逻辑拓展数据清洗
 ├── dify/                  Dify 工作流 DSL
-├── docs/                  技术报告
-├── images/                测试截图
+├── docs/                  技术报告与复盘文档
+│   ├── vllm_concurrency_test_4080S32G.pdf
+│   ├── 7b-v1-eval.pdf
+│   └── 7b-v1-failure-review.md
+├── images/                测试与训练截图
+│   ├── vllm-1.5B-base/
+│   ├── vllm-zhikong7B-v1/
+│   ├── train-zhikong7B-v1/
+│   └── eval-zhikong7B-v1/
 ├── samples/               数据格式示例
 ├── .gitignore
 ├── LICENSE
@@ -23,6 +30,48 @@ zhikong-llm/
 | 文档 | 说明 |
 |---|---|
 | [vllm_concurrency_test_4080S32G.pdf](docs/vllm_concurrency_test_4080S32G.pdf) | 7B v1 模型 vLLM 并发测试报告（RTX 4080 SUPER 32 GB） |
+| [7b-v1-eval.pdf](docs/7b-v1-eval.pdf) | 7B v1 模型效果测评报告 |
+| [7b-v1-failure-review.md](docs/7b-v1-failure-review.md) | 7B v1 失败复盘（教学反例） |
+
+## 模型权重
+
+| 版本 | 状态 | 链接 |
+|---|---|---|
+| 7B v1 | ⚠️ **效果未达预期**，保留作教学反例 | [midrobot/zhikong7B-v1](https://modelscope.cn/models/midrobot/zhikong7B-v1) |
+
+> **v1 是本项目第一次微调尝试，训练效果未达预期。**
+> 命中率 23.8%（目标 > 70%），答案相似度 0.196（目标 0.30–0.50）。
+> 保留该版本仅作为过程记录与后续版本的对照基线，**不建议直接使用**。
+>
+> 失败复盘见 [7b-v1-failure-review.md](docs/7b-v1-failure-review.md)。
+
+基座模型：[Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
+
+> 权重采用 CC BY-NC 4.0 许可，**禁止商业用途**。
+
+## 训练与评测
+
+### 训练 loss
+
+![7B v1 训练 loss](images/train-zhikong7B-v1/loss_curve.png)
+
+loss 从 3.25 降至 1.60，第 2–3 个 epoch 后继续下探至 1.0–1.3，出现明显过拟合。
+
+### 评测结果
+
+![7B v1 评测报告](images/eval-zhikong7B-v1/eval_report.png)
+
+| 指标 | 实测 | 目标 |
+|---|---|---|
+| 关键编号命中率 | 15 / 63 = **23.8%** | > 70% |
+| 字符级相似度（均值） | **0.196** | 0.30 – 0.50 |
+| 输出长度（平均 / 中位 / P95） | 95 / 93 / 152 | — |
+
+形式问题合计 6 / 200（3%），输出格式基本正常，但内容命中率不足 ——
+典型的**学会了怎么说，没学会说什么**。
+
+训练与评测明细见 [images/train-zhikong7B-v1](images/train-zhikong7B-v1/README.md)
+与 [images/eval-zhikong7B-v1](images/eval-zhikong7B-v1/README.md)。
 
 ## 推理部署测试
 
@@ -33,6 +82,8 @@ zhikong-llm/
 
 测试截图与报告图号的对应关系见 [图表索引](images/vllm-zhikong7B-v1/README.md)，
 完整数据与分析见 [测试报告](docs/vllm_concurrency_test_4080S32G.pdf)。
+
+> 上述测试仅验证部署链路的性能指标（吞吐、TTFT、TPOT、ITL），与模型效果无关。
 
 ## 数据说明
 
@@ -69,6 +120,8 @@ zhikong-llm/
 ## 许可证
 
 代码部分采用 [MIT License](LICENSE)。
+
+模型权重采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)，禁止商业用途。
 
 数据内容的使用限制见上文「数据说明」，不随 MIT 许可一同授权。
 
