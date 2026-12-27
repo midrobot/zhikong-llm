@@ -11,7 +11,7 @@ zhikong-llm/
 ├── dify/                   Dify 工作流 DSL
 ├── docs/                   技术报告与复盘文档
 ├── images/                 测试与训练截图
-├── samples/                数据格式示例（每类 5 条）
+├── samples/                数据格式示例
 ├── .gitignore
 ├── LICENSE
 └── README.md
