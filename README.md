@@ -6,27 +6,17 @@
 
 ```
 zhikong-llm/
-├── data_cleaning/
-│   ├── short_qa/          短文本 QA 数据清洗与判断
-│   └── long_logic/        长文本逻辑拓展数据清洗
-├── dify/                  Dify 工作流 DSL
-├── evaluation/            评测与盲测脚本
-├── docs/                  技术报告与复盘文档
-│   ├── vllm_concurrency_test_4080S32G.pdf
-│   ├── 7b-v1-eval.pdf
-│   └── 7b-v1-failure-review.md
-├── images/                测试与训练截图
-│   ├── vllm-1.5B-base/
-│   ├── vllm-zhikong7B-v1/
-│   ├── train-zhikong7B-v1/
-│   └── eval-zhikong7B-v1/
-├── samples/               数据格式示例
+├── data_cleaning/          数据清洗（短文本 QA / 长文本逻辑拓展）
+├── evaluation/             评测集构建与盲测脚本
+├── dify/                   Dify 工作流 DSL
+├── docs/                   技术报告与复盘文档
+├── images/                 测试与训练截图
+├── samples/                数据格式示例
 ├── .gitignore
 ├── LICENSE
 └── README.md
-```
 
-## 文档
+```## 文档
 
 | 文档 | 说明 |
 |---|---|
@@ -75,6 +65,20 @@ loss 从 3.25 快速下降，约 200 步降至 2.0；此后缓慢下行，
 
 训练与评测明细见 [images/train-zhikong7B-v1](images/train-zhikong7B-v1/README.md)
 与 [images/eval-zhikong7B-v1](images/eval-zhikong7B-v1/README.md)。
+
+## 评测与盲测
+
+`evaluation/` 目录下为评测集构建与盲测环节的脚本：
+
+| 文件 | 作用 |
+|---|---|
+| `eval.py` | 从清洗后的源数据隔离出盲测评测集（按产品族分层抽样 200 条） |
+| `trainpool.py` | 从源数据剔除评测题，生成不含泄漏的训练池 |
+| `blind_eval.py` | 调用模型对评测集生成回答（不提供参考答案） |
+| `blind_report.py` | 统计输出长度、形式问题、关键编号命中、字符级相似度 |
+
+评测集与锁定文件（`eval_set.jsonl`、`eval_lock.json`）含数据，未公开。
+详见 [evaluation/README.md](evaluation/README.md)。
 
 ## 推理部署测试
 
