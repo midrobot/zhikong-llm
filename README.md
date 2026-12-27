@@ -10,6 +10,7 @@ zhikong-llm/
 │   ├── short_qa/          短文本 QA 数据清洗与判断
 │   └── long_logic/        长文本逻辑拓展数据清洗
 ├── dify/                  Dify 工作流 DSL
+├── evaluation/            评测与盲测脚本
 ├── docs/                  技术报告与复盘文档
 │   ├── vllm_concurrency_test_4080S32G.pdf
 │   ├── 7b-v1-eval.pdf
