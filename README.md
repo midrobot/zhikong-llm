@@ -55,8 +55,10 @@ zhikong-llm/
 
 ![7B v1 训练 loss](images/train-zhikong7B-v1/loss_curve.png)
 
-loss 从 3.25 降至 1.60，第 2–3 个 epoch 后继续下探至 1.0–1.3，出现明显过拟合。
+loss 从 3.25 快速下降，约 200 步降至 2.0；此后缓慢下行，
+在 step 800–2100 稳定在 **1.60** 附近形成平台，未继续下降。
 
+相比 SFT 常见区间 1.0–1.3 明显偏高，说明模型未充分收敛。
 ### 评测结果
 
 ![7B v1 评测报告](images/eval-zhikong7B-v1/eval_report.png)
